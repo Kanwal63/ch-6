@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Value of Time Vocabulary Test</title>
+<style>
+  body { 
+    font-family: "Poppins", sans-serif; 
+    background: linear-gradient(135deg, #001233, #002f6c, #003d99); 
+    color: #fff; 
+    text-align: center; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  header { 
+    background: linear-gradient(90deg, #001c45, #004aad); 
+    padding: 18px; 
+    font-size: 22px; 
+    font-weight: 700; 
+    color: #ffd700; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); 
+    letter-spacing: 1px; 
+  }
+
+  header span { color: #ffffff; }
+  header img { width: 22px; height: 22px; vertical-align: middle; margin-right: 6px; }
+
+  h1 { 
+    font-size: 30px; 
+    margin-top: 20px; 
+    font-weight: 700; 
+    color: #00e6e6; 
+    text-shadow: 0 0 10px rgba(0,230,230,0.7); 
+  }
+
+  .vocab-heading-block { 
+    background: linear-gradient(135deg, rgba(255,0,0,0.15), rgba(255,0,0,0.1)); 
+    border: 2px solid red; 
+    border-radius: 14px; 
+    display: inline-block; 
+    padding: 14px 35px; 
+    margin-top: 12px; 
+    color: #ffd700; 
+    font-size: 26px; 
+    font-weight: 700; 
+    text-shadow: 0 0 8px rgba(255,215,0,0.5); 
+    box-shadow: 0 0 15px rgba(255,0,0,0.3); 
+  }
+
+  #game { 
+    max-width: 520px; 
+    margin: 35px auto; 
+    background: rgba(255,255,255,0.08); 
+    border-radius: 20px; 
+    padding: 30px; 
+    box-shadow: 0 0 35px rgba(0,0,0,0.5); 
+    backdrop-filter: blur(5px); 
+  }
+
+  #word { 
+    font-size: 32px; 
+    font-weight: bold; 
+    color: #ffffff; 
+    margin-bottom: 20px; 
+    text-shadow: 1px 1px 6px rgba(255,255,255,0.6); 
+    letter-spacing: 1px; 
+  }
+
+  .option { 
+    background: rgba(0,0,0,0.5); 
+    border: 2px solid transparent; 
+    border-radius: 14px; 
+    padding: 20px; 
+    margin: 15px 0; 
+    font-size: 22px; 
+    font-weight: 600; 
+    color: #fff; 
+    transition: all 0.3s ease; 
+    cursor: pointer; 
+    letter-spacing: 1px; 
+  }
+
+  .option:hover { 
+    background: linear-gradient(90deg, rgba(255,215,0,0.15), rgba(0,230,230,0.1)); 
+    border-color: #00e6e6; 
+    box-shadow: 0 0 18px rgba(0,230,230,0.4); 
+    transform: scale(1.03); 
+  }
+
+  .correct { 
+    background: linear-gradient(90deg, #059669, #10b981) !important; 
+    border-color: #22c55e; 
+    box-shadow: 0 0 18px rgba(34,197,94,0.7); 
+  }
+
+  .wrong { 
+    background: linear-gradient(90deg, #991b1b, #dc2626) !important; 
+    border-color: #f87171; 
+    box-shadow: 0 0 15px rgba(248,113,113,0.6); 
+  }
+
+  #result { 
+    font-size: 22px; 
+    margin-top: 20px; 
+    color: #ffd700; 
+    text-shadow: 0 0 5px rgba(255,215,0,0.5); 
+  }
+
+  #feedback { 
+    font-size: 22px; 
+    font-weight: bold; 
+    margin-top: 15px; 
+  }
+
+  #restart { 
+    background: linear-gradient(90deg, #007c91, #00b3b3); 
+    color: #fff; 
+    border: none; 
+    padding: 12px 28px; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    font-size: 18px; 
+    margin-top: 15px; 
+    transition: 0.3s; 
+    box-shadow: 0 0 10px rgba(0,179,179,0.4); 
+  }
+
+  #restart:hover { 
+    background: linear-gradient(90deg, #0099a8, #00dcdc); 
+    transform: scale(1.05); 
+  }
+
+  #bottom-controls { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 15px; 
+    margin-top: 25px; 
+    flex-wrap: wrap; 
+  }
+
+  .extra-btn, #score, #wrongCount { 
+    background: linear-gradient(135deg, #003d99, #006ad5); 
+    border: none; 
+    color: #fff; 
+    padding: 12px 24px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    transition: 0.3s; 
+    box-shadow: 0 0 10px rgba(0,106,213,0.4); 
+  }
+
+  #set-selection { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 25px; 
+    max-width: 650px; 
+    margin: 50px auto; 
+  }
+
+  .set-btn { 
+    background: linear-gradient(135deg, #004aad, #0073e6); 
+    color: white; 
+    padding: 26px; 
+    border-radius: 16px; 
+    cursor: pointer; 
+    font-size: 18px; 
+    width: 45%; 
+    transition: 0.3s; 
+    box-shadow: 0 0 18px rgba(0,0,0,0.3); 
+    letter-spacing: 0.5px; 
+    font-weight: 700; 
+  }
+
+  .set-btn:hover { 
+    background: linear-gradient(135deg, #0073e6, #00aaff); 
+    box-shadow: 0 0 20px rgba(0,170,255,0.5); 
+    transform: scale(1.05); 
+  }
+
+  @media(max-width:600px){ 
+    #game { width: 90%; padding: 18px; } 
+    h1 { font-size: 24px; } 
+    #word { font-size: 26px; } 
+    .option { font-size: 20px; padding: 16px; } 
+    .set-btn { width: 80%; font-size: 16px; } 
+    header img { width: 18px; height: 18px; } 
+    .vocab-heading-block { font-size: 22px; padding: 10px 24px; } 
+  }
+</style>
+</head>
+<body>
+
+<header>
+  Shaheen School & Coaching Center <br>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  <span>03138682068</span>
+</header>
+
+<h1>Unit 6: The Value of Time</h1>
+<div class="vocab-heading-block">Vocabulary Test</div>
+
+<div id="set-selection">
+  <div class="set-btn" onclick="startSet(0)">Set 1 (Words 1–20)</div>
+  <div class="set-btn" onclick="startSet(1)">Set 2 (Words 21–40)</div>
+  <div class="set-btn" onclick="startSet(2)">Set 3 (Words 41–60)</div>
+  <div class="set-btn" onclick="startSet(3)">Set 4 (Words 61–80)</div>
+</div>
+
+<div id="game" style="display:none;">
+  <div id="word">Loading...</div>
+  <div id="options"></div>
+  <div id="result"></div>
+  <div id="feedback"></div>
+
+  <div id="bottom-controls">
+    <div id="score">Correct: 0 / 0</div> 
+    <div id="wrongCount">Wrong: 0</div>
+    <button id="restart" class="extra-btn" onclick="restartGame()">🔄 Reset</button>
+  </div>
+</div>
+
+<script>
+const vocab=[
+  // Set 1
+  {word:"Punctuality", meaning:"being on time (وقت کی پابندی)"},
+  {word:"Discipline", meaning:"self-control (نظم و ضبط)"},
+  {word:"Planning", meaning:"preparing ahead (منصوبہ بندی)"},
+  {word:"Goal", meaning:"aim / target (مقصد)"},
+  {word:"Opportunity", meaning:"chance (موقع)"},
+  {word:"Prioritize", meaning:"arrange importance (اہمیت دینا)"},
+  {word:"Effort", meaning:"hard work (محنت)"},
+  {word:"Consistency", meaning:"regularity (مسلسل مزاج)"},
+  {word:"Responsibility", meaning:"duty (ذمہ داری)"},
+  {word:"Time-management", meaning:"organizing time (وقت کا انتظام)"},
+  {word:"Focus", meaning:"concentration (توجہ مرکوز کرنا)"},
+  {word:"Procrastination", meaning:"delaying work (کام کو ٹالنا)"},
+  {word:"Preparation", meaning:"getting ready (تیاری)"},
+  {word:"Achievement", meaning:"success (کامیابی)"},
+  {word:"Efficiency", meaning:"working well (موثر)"},
+  {word:"Deadline", meaning:"time limit (وقت کی حد)"},
+  {word:"Pace", meaning:"speed (رفتار)"},
+  {word:"Urgency", meaning:"importance of quick action (فوری اہمیت)"},
+  {word:"Schedule", meaning:"plan of events (شیڈول)"},
+  {word:"Productivity", meaning:"output (پیداوار)"},
+  // Set 2
+  {word:"Planning-ahead", meaning:"preparing early (پہلے سے منصوبہ بندی)"},
+  {word:"Timeliness", meaning:"promptness (بروقت ہونا)"},
+  {word:"Alertness", meaning:"awareness (چوکنا)"},
+  {word:"Responsiveness", meaning:"react quickly (فوری ردعمل)"},
+  {word:"Concentration", meaning:"focus (توجہ)"},
+  {word:"Diligence", meaning:"careful work (محنتی)"},
+  {word:"Organization", meaning:"arrangement (انتظام)"},
+  {word:"Self-discipline", meaning:"self-control (خود پر قابو)"},
+  {word:"Time-allocation", meaning:"assigning time (وقت مختص کرنا)"},
+  {word:"Execution", meaning:"carrying out (عملدرآمد)"},
+  {word:"Monitoring", meaning:"checking progress (نگرانی)"},
+  {word:"Evaluation", meaning:"assessing results (جائزہ)"},
+  {word:"Improvement", meaning:"betterment (بہتری)"},
+  {word:"Timetable", meaning:"schedule (شیڈول)"},
+  {word:"Responsibility-awareness", meaning:"knowing duty (ذمہ داری کا شعور)"},
+  {word:"Self-motivation", meaning:"drive oneself (خود تحریک)"},
+  {word:"Commitment", meaning:"dedication (عزم)"},
+  {word:"Planning-skills", meaning:"ability to plan (منصوبہ بندی کی مہارت)"},
+  {word:"Time-consciousness", meaning:"aware of time (وقت کی آگاہی)"},
+  {word:"Prioritizing-tasks", meaning:"ranking tasks (کاموں کی ترجیح)"},
+  // Set 3
+  {word:"Avoiding-delay", meaning:"prevent procrastination (تأخیر سے بچنا)"},
+  {word:"Time-saving", meaning:"reducing waste (وقت بچانا)"},
+  {word:"Effective-use", meaning:"using efficiently (موثر استعمال)"},
+  {word:"Quick-decision", meaning:"fast choices (تیز فیصلہ)"},
+  {word:"Task-management", meaning:"handling tasks (کام کا انتظام)"},
+  {word:"Self-organization", meaning:"organized personally (خود تنظیم)"},
+  {word:"Focus-maintenance", meaning:"keeping attention (توجہ برقرار رکھنا)"},
+  {word:"Alert-maintenance", meaning:"staying aware (چوکنا رہنا)"},
+  {word:"Efficiency-maximization", meaning:"increase productivity (پیداوار بڑھانا)"},
+  {word:"Deadlines-meeting", meaning:"finish on time (وقت پر ختم کرنا)"},
+  {word:"Goal-achieving", meaning:"accomplishing targets (مقاصد حاصل کرنا)"},
+  {word:"Proactive-approach", meaning:"anticipating actions (پیش قدمی)"},
+  {word:"Avoiding-procrastination", meaning:"stop delaying (ٹالنے سے بچنا)"},
+  {word:"Time-awareness", meaning:"conscious of time (وقت کا شعور)"},
+  {word:"Self-assessment", meaning:"evaluating oneself (خود کا جائزہ)"},
+  {word:"Task-completion", meaning:"finishing tasks (کام مکمل کرنا)"},
+  {word:"Efficient-work", meaning:"productive work (موثر کام)"},
+  {word:"Time-control", meaning:"managing time (وقت پر قابو)"},
+  {word:"Effective-planning", meaning:"plan well (اچھی منصوبہ بندی)"},
+  {word:"Prioritize-work", meaning:"rank work (کام کی ترجیح)"},
+  // Set 4
+  {word:"Avoid-wasting-time", meaning:"don't waste time (وقت ضائع نہ کریں)"},
+  {word:"Immediate-action", meaning:"act now (فوری عمل)"},
+  {word:"Task-organization", meaning:"order tasks (کام منظم کرنا)"},
+  {word:"Focus-improvement", meaning:"better concentration (توجہ بہتر بنانا)"},
+  {word:"Goal-orientation", meaning:"aimed at goals (مقاصد کی طرف)"},
+  {word:"Time-management-skill", meaning:"ability to manage time (وقت کے انتظام کی مہارت)"},
+  {word:"Consistent-effort", meaning:"continuous work (مسلسل محنت)"},
+  {word:"Monitoring-progress", meaning:"track work (کام کی نگرانی)"},
+  {word:"Achievement-awareness", meaning:"knowing success (کامیابی کا شعور)"},
+  {word:"Proactive-planning", meaning:"anticipatory plan (پیش قدم منصوبہ)"},
+  {word:"Efficiency-maintenance", meaning:"keep productivity (پیداوار برقرار رکھنا)"},
+  {word:"Time-valuation", meaning:"importance of time (وقت کی قدر)"},
+  {word:"Deadlines-awareness", meaning:"know limits (وقت کی حد کا شعور)"},
+  {word:"Work-prioritization", meaning:"rank importance (کام کی ترجیح)"},
+  {word:"Responsibility-acceptance", meaning:"own duties (ذمہ داری قبول کرنا)"},
+  {word:"Consistent-focus", meaning:"steady attention (توجہ مستقل رکھنا)"},
+  {word:"Avoid-interruption", meaning:"prevent disturbance (خلل سے بچنا)"},
+  {word:"Time-discipline", meaning:"punctuality & order (وقت کی پابندی)"},
+  {word:"Promptness", meaning:"quick action (فوری ردعمل)"},
+  {word:"Planning-efficiency", meaning:"organized planning (منظم منصوبہ بندی)"}
+];
+
+let current=0, score=0, total=0, wrong=0, currentSet=[];
+const wordDiv=document.getElementById("word");
+const optionsDiv=document.getElementById("options");
+const resultDiv=document.getElementById("result");
+const feedbackDiv=document.getElementById("feedback");
+const scoreDiv=document.getElementById("score");
+const wrongDiv=document.getElementById("wrongCount");
+const restartBtn=document.getElementById("restart");
+
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}}
+
+function startSet(setIndex){
+  document.getElementById("set-selection").style.display="none";
+  document.getElementById("game").style.display="block";
+  currentSet=vocab.slice(setIndex*20,(setIndex+1)*20);
+  score=0;wrong=0;current=0;total=currentSet.length;
+  scoreDiv.textContent=`Correct: 0 / ${total}`;
+  wrongDiv.textContent=`Wrong: 0`;
+  loadWord();
+}
+
+function loadWord(){
+  resultDiv.textContent="";
+  feedbackDiv.textContent="";
+  optionsDiv.innerHTML="";
+  if(current>=currentSet.length){
+    wordDiv.textContent="🎉 Game Complete!";
+    resultDiv.innerHTML=`Your Final Score: <b>${score}/${currentSet.length}</b>`;
+    return;
+  }
+  const w=currentSet[current];
+  wordDiv.textContent=w.word.toUpperCase();
+  let options=[w.meaning];
+  while(options.length<3){
+    const random=currentSet[Math.floor(Math.random()*currentSet.length)].meaning;
+    if(!options.includes(random)) options.push(random);
+  }
+  shuffleArray(options);
+  options.forEach(opt=>{
+    const btn=document.createElement("div");
+    btn.classList.add("option");
+    btn.textContent=opt;
+    btn.onclick=()=>checkAnswer(btn,opt===w.meaning);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, correct){
+  const allOptions=document.querySelectorAll(".option");
+  const correctOpt=[...allOptions].find(o=>o.textContent===currentSet[current].meaning);
+
+  if(correct){
+    btn.classList.add("correct");
+    score++;
+    feedbackDiv.style.color="lime";
+    feedbackDiv.textContent="✅ Correct";
+  } else{
+    btn.classList.add("wrong");
+    wrong++;
+    wrongDiv.textContent=`Wrong: ${wrong}`;
+    if(correctOpt) correctOpt.classList.add("correct");
+    feedbackDiv.style.color="red";
+    feedbackDiv.textContent="❌ Wrong";
+  }
+  scoreDiv.textContent=`Correct: ${score} / ${total}`;
+  allOptions.forEach(o=>o.style.pointerEvents="none");
+  setTimeout(()=>{current++;loadWord();},2000);
+}
+
+function restartGame(){
+  document.getElementById("game").style.display="none";
+  document.getElementById("set-selection").style.display="flex";
+  score=0;wrong=0;current=0;
+  feedbackDiv.textContent="";
+  resultDiv.textContent="";
+  scoreDiv.textContent=`Correct: 0 / 0`;
+  wrongDiv.textContent=`Wrong: 0`;
+}
+</script>
+</body>
+</html>
